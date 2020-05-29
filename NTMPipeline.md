@@ -20,7 +20,7 @@ $ cd /path/to/out_dir
 $ /Strong/proj/.data/ProjectNTM/NTMPipeline/pipelite.py --process /path/to/raw_reads
 ```
 
-#### 4. Go get a cup of coffee.. Eat lunch, dinner, and go to bed... Come back tomorrow, and if you're lucky it will be finished!
+#### 4. You're done for the day. Come back tomorrow, and if you're lucky it will be finished!
 
 # **WHAT IS THE OUTPUT FILE STRUCTURE?**
 #### The SQLite database `pipeline.db` will be created as well as the directories `assemblies/`, `logs/`, and `trimmed_reads/`
