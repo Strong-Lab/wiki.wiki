@@ -1,1 +1,1 @@
-### Brough to you by the [Strong Lab](stronglab.org)
+### Brought to you by the [Strong Lab](http://stronglab.org)
