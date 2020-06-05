@@ -23,7 +23,7 @@ $ /Strong/proj/.data/ProjectNTM/NTMPipeline/pipelite.py --process /path/to/raw_r
 #### 4. You're done for the day. Come back tomorrow, and if you're lucky it will be finished!
 
 # **WHAT IS THE OUTPUT FILE STRUCTURE?**
-#### The SQLite database `pipeline.db` will be created as well as the directories `assemblies/`, `logs/`, `annotations`, `mapped_assemblies` and `trimmed_reads/`
+#### The SQLite database `pipeline.db` will be created as well as the directories `assemblies/`, `logs/`, `annotations/`, `mapped_assemblies/` and `trimmed_reads/`
 ```bash
 out_dir/
 ├── assemblies/
@@ -134,8 +134,8 @@ $ sqlite3 -header -csv pipeline.db < "SELECT * FROM Reference;" > reference.csv
 # **USEFUL QUERIES**
 
 ### BUT FIRST, here are some tips...
-- Use `sqlite3 /path/to/pipeline.db` to open the database
-- Use `.mode column` and `.headers on` to format tables as seen in this tutorial.
+1. Use `sqlite3 pipeline.db` to open the database
+1. Use `.mode column` and `.headers on` to format tables as seen in this tutorial.
 
 ### 1. What is the species composition of this run?
 ```sql
