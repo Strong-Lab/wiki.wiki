@@ -28,12 +28,16 @@ $ /Strong/proj/.data/ProjectNTM/NTMPipeline/pipelite.py --process /path/to/raw_r
 out_dir/
 ├── assemblies/
 ├── logs/
+├── annotations/
+├── mapped_assemblies/
 ├── pipeline.db
 └── trimmed_reads/
 ```
  - `logs/` contains skewer, unicycler, and pipeline logs for each sample.
  - `trimmed_reads/` contains the quality and adapter trimmed read pairs for each sample.
  - `assemblies/` contains assembled genomes with contigs arranged according to reference genome.
+ - `mapped_assemblies` contains sorted BAM, MPILEUP and mapped FastA files.
+ - `annotations` contains prokka annotation 
  
 
 # **WHAT IS IN THE DATABASE?**
@@ -44,62 +48,76 @@ out_dir/
 
 ### The database schema is visualized in the following diagram:
 ```             
- _______________     __________________     ___________
-|    Sample     |   |        ANI       |   | Reference |
-|---------------|   |------------------|   |-----------|
-| number <======|===|=> sample_number  |   |   name    |
-| name          |   |   reference_id <=|===|=> id      |
-| run           |   |   sample_name    |   |   fasta   |
-| taxon         |   |   reference_name |   |   taxon   |
-| ani           |   |   taxon          |   '-----------'
-| raw_reads     |   |   score          |
-| trimmed_reads |   '------------------'
-| contigs       |
-| basepairs     |
-| raw_r1        |
-| raw_r2        |
-| trimmed_r1    |
-| trimmed_r2    |
-| assembly      |
-'---------------'  
+ _______________________     __________________     ___________
+|         Sample        |   |        ANI       |   | Reference |
+|-----------------------|   |------------------|   |-----------|
+| number <==============|===|=> sample_number  |   |   name    |
+| name                  |   |   reference_id <=|===|=> id      |
+| run                   |   |   sample_name    |   |   fasta   |
+| taxon                 |   |   reference_name |   |   taxon   |
+| ani                   |   |   taxon          |   '-----------'
+| raw_reads             |   |   score          |
+| trimmed_reads         |   '------------------'
+| contigs               |
+| basepairs             |
+| mapped_read_count     |
+| mapped_reads          |
+| mapped_position_count |
+| mapped_positions      |
+| raw_r1                |
+| raw_r2                |
+| trimmed_r1            |
+| trimmed_r2            |
+| assembly              |
+| mapped_assembly       |
+| sorted_bam            |
+| mpileup               |
+'-----------------------'  
 ```
 ### Here is a more detailed description of the table columns:
 ```
                           Sample
 =============================================================
-<pk> number         INTEGER  sample number
- <u> name           VARCHAR  sample name
-     run            VARCHAR  run name
-     taxon          VARCHAR  ANI identified taxon
-     ani            NUMERIC  ANI score
-     raw_reads      INTEGER  number of combined raw reads
-     trimmed_reads  INTEGER  number of combined trimmed reads
-     contigs        INTEGER  number of contigs
-     basepairs      INTEGER  number of basepairs
-     raw_r1         VARCHAR  raw read1 filepath
-     raw_r2         VARCHAR  raw read2 filepath
-     trimmed_r1     VARCHAR  trimmed read1 filepath
-     trimmed_r2     VARCHAR  trimmed read2 filepath
-     assembly       VARCHAR  assembly filepath
+<pk> number                INTEGER  sample number
+ <u> name                  VARCHAR  sample name
+     run                   VARCHAR  run name
+     taxon                 VARCHAR  ANI identified taxon
+     ani                   NUMERIC  ANI score
+     raw_reads             INTEGER  number of combined raw reads
+     trimmed_reads         INTEGER  number of combined trimmed reads
+     mapped_read_count     INTEGER  number of mapped reads
+     mapped_reads          NUMERIC  ratio of mapped_read_count to trimmed_reads 
+     mapped_position_count INTEGER  number non-gap positions 
+     mapped_positions      NUMERIC  ratio of mapped_position_count to total positions  
+     contigs               INTEGER  number of contigs
+     basepairs             INTEGER  number of basepairs
+     raw_r1                VARCHAR  raw read1 filepath
+     raw_r2                VARCHAR  raw read2 filepath
+     trimmed_r1            VARCHAR  trimmed read1 filepath
+     trimmed_r2            VARCHAR  trimmed read2 filepath
+     mapped_assembly       VARCHAR  mapped FastA filepath
+     sorted_bam            VARCHAR  sorted BAM filepath
+     mpileup               VARCHAR  mpileup filepath
+     assembly              VARCHAR  assembly filepath
 
 
                          Reference
 =============================================================
-<pk> id             INTEGER  automatic sequential id
-     name           VARCHAR  reference name
-     fasta          VARCHAR  reference filepath
-     taxon          VARCHAR  reference species
+<pk> id                    INTEGER  automatic sequential id
+     name                  VARCHAR  reference name
+     fasta                 VARCHAR  reference filepath
+     taxon                 VARCHAR  reference species
      
      
                              ANI
 =============================================================
-<pk> id             INTEGER  automatic sequential id
-<fk> sample_number  INTEGER  Sample.number foreign key
-<fk> reference_id   INTEGER  Reference.id foreign key
-     sample_name    VARCHAR  Sample.name 
-     reference_name VARCHAR  Reference.name
-     taxon          VARCHAR  Reference.taxon
-     score          NUMERIC  ANI Score
+<pk> id                    INTEGER  automatic sequential id
+<fk> sample_number         INTEGER  Sample.number foreign key
+<fk> reference_id          INTEGER  Reference.id foreign key
+     sample_name           VARCHAR  Sample.name 
+     reference_name        VARCHAR  Reference.name
+     taxon                 VARCHAR  Reference.taxon
+     score                 NUMERIC  ANI Score
 
 
 ```
