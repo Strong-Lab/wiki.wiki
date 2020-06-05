@@ -124,9 +124,9 @@ out_dir/
 
 # **HOW TO EXTRACT SQLITE TABLES AS CSV FILES**
 ```bash
-$ sqlite3 -header -csv /path/to/pipeline.db < "SELECT * FROM Sample;" > sample.csv
-$ sqlite3 -header -csv /path/to/pipeline.db < "SELECT * FROM ANI;" > ani.csv
-$ sqlite3 -header -csv /path/to/pipeline.db < "SELECT * FROM Reference;" > reference.csv
+$ sqlite3 -header -csv pipeline.db < "SELECT * FROM Sample;" > sample.csv
+$ sqlite3 -header -csv pipeline.db < "SELECT * FROM ANI;" > ani.csv
+$ sqlite3 -header -csv pipeline.db < "SELECT * FROM Reference;" > reference.csv
 ```
 
 
