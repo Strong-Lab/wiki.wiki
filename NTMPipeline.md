@@ -23,7 +23,7 @@ $ /Strong/proj/.data/ProjectNTM/NTMPipeline/pipelite.py --process /path/to/raw_r
 #### 4. You're done for the day. Come back tomorrow, and if you're lucky it will be finished!
 
 # **WHAT IS THE OUTPUT FILE STRUCTURE?**
-#### The SQLite database `pipeline.db` will be created as well as the directories `assemblies/`, `logs/`, and `trimmed_reads/`
+#### The SQLite database `pipeline.db` will be created as well as the directories `assemblies/`, `logs/`, `annotations`, `mapped_assemblies` and `trimmed_reads/`
 ```bash
 out_dir/
 ├── assemblies/
